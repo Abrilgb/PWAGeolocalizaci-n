@@ -33,7 +33,7 @@ const PATRON_LLEGADA = [200, 100, 200, 100, 600]; // vibración al llegar al des
 const $ = (id) => document.getElementById(id);
 
 const el = {
-  aviso: $('aviso-seguridad'), red: $('red'), panel: $('panel'), btnPlegar: $('btn-plegar'),
+  aviso: $('aviso-seguridad'), avisoMapa: $('aviso-mapa'), red: $('red'), panel: $('panel'), btnPlegar: $('btn-plegar'),
   // Geolocalización
   btnUbicar: $('btn-ubicar'), btnSeguir: $('btn-seguir'), estado: $('estado'),
   coordenadas: $('coordenadas'), precision: $('precision'), hora: $('hora'), distancia: $('distancia'),
@@ -71,17 +71,27 @@ let idSeguimiento = null;      // id devuelto por watchPosition
 let yaLlego = false;           // evita repetir la vibración de llegada
 
 /** Crea el mapa una sola vez (evita "Map container is already initialized"). */
+function mostrarAvisoMapa(texto) {
+  el.avisoMapa.textContent = texto;
+  el.avisoMapa.hidden = !texto;
+}
+
 function iniciarMapa() {
   if (typeof L === 'undefined') {
+    mostrarAvisoMapa('⚠️ No se pudo cargar el mapa (Leaflet). Revisa tu conexión y recarga la página.');
     mostrar(el.estado, 'No se pudo cargar Leaflet. Conéctate a internet al menos una vez.', 'error');
     return;
   }
   mapa = L.map('mapa', { zoomControl: false }).setView(CENTRO_INICIAL, ZOOM_INICIAL);
   L.control.zoom({ position: 'bottomleft' }).addTo(mapa);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  const capaBase = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; Colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(mapa);
+
+  // Si los cuadros del mapa no llegan (sin internet o bloqueados) lo avisamos en pantalla
+  capaBase.on('tileerror', () => mostrarAvisoMapa('⚠️ No cargan los cuadros del mapa. Revisa tu conexión a internet.'));
+  capaBase.on('tileload', () => mostrarAvisoMapa(''));
 
   // Reto: un clic en el mapa fija el destino
   mapa.on('click', (e) => fijarDestino(e.latlng));

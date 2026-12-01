@@ -56,6 +56,15 @@ body {
 .chip-red.on  { background: rgba(45, 212, 191, .15); color: var(--teal); }
 .chip-red.off { background: rgba(248, 113, 113, .15); color: var(--rojo); }
 
+/* ===== Aviso del mapa ===== */
+.aviso-mapa {
+  position: fixed; z-index: 1100; top: 4.9rem; left: .9rem; right: .9rem; max-width: 560px; margin: 0;
+  padding: .55rem .8rem; font-size: .8rem; line-height: 1.4; border-radius: 12px;
+  color: #fed7aa; background: rgba(120, 53, 15, .9); border: 1px solid rgba(251, 146, 60, .5);
+  backdrop-filter: blur(10px);
+}
+.aviso-mapa[hidden] { display: none; }
+
 /* ===== Panel flotante ===== */
 .panel-flotante {
   position: fixed; z-index: 1100; top: 5rem; right: .9rem;
@@ -128,6 +137,8 @@ a { color: var(--teal); font-weight: 600; }
 
 /* ===== Móvil: el panel se convierte en una hoja inferior plegable ===== */
 @media (max-width: 700px) {
+  .leaflet-control-zoom { display: none; }   /* en móvil se usa el pellizco para acercar */
+  .aviso-mapa { top: calc(4.7rem + env(safe-area-inset-top, 0px)); left: .6rem; right: .6rem; }
   .barra-superior { top: calc(.6rem + env(safe-area-inset-top, 0px)); left: .6rem; right: .6rem; }
   .panel-flotante {
     top: auto; right: .6rem; left: .6rem; width: auto;

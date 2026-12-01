@@ -9,8 +9,9 @@
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-192.png">
 
-  <!-- Leaflet.js: hoja de estilos (CDN) -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <!-- Leaflet.js: hoja de estilos (CDN) con copia local de respaldo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""
+        onerror="this.onerror=null;this.href='lib/leaflet/leaflet.css'">
   <link rel="stylesheet" href="styles.css">
   <title>GeoPWA UTXJ</title>
 </head>
@@ -35,6 +36,9 @@
     </div>
     <span id="red" class="chip-red on">En línea</span>
   </header>
+
+  <!-- Aviso del mapa (solo aparece si Leaflet o los cuadros del mapa no cargan) -->
+  <p id="aviso-mapa" class="aviso-mapa" role="status" aria-live="polite" hidden></p>
 
   <!-- Panel flotante con pestañas -->
   <aside id="panel" class="panel-flotante" aria-label="Panel de control">
@@ -104,6 +108,8 @@
 
   <!-- Leaflet.js: script (CDN). Debe cargarse antes de app.js -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <!-- Respaldo: si el CDN falla o está bloqueado, se carga la copia local -->
+  <script>window.L || document.write('<script src="lib/leaflet/leaflet.js"><\/script>');</script>
   <script src="app.js"></script>
 </body>
 </html>

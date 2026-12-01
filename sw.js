@@ -4,7 +4,7 @@
    (Cámara, micrófono y vibración no necesitan red: son hardware local.)
    Nota: las baldosas (tiles) del mapa requieren internet.
    ========================================================= */
-const CACHE_NAME = 'geopwa-v3';
+const CACHE_NAME = 'geopwa-v4';
 
 // Archivos locales (deben existir, o la instalación falla)
 const ASSETS = [
@@ -13,7 +13,15 @@ const ASSETS = [
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon-192.png'
+  './icon-192.png',
+  // Copia local de Leaflet (respaldo si el CDN falla)
+  './lib/leaflet/leaflet.js',
+  './lib/leaflet/leaflet.css',
+  './lib/leaflet/images/marker-icon.png',
+  './lib/leaflet/images/marker-icon-2x.png',
+  './lib/leaflet/images/marker-shadow.png',
+  './lib/leaflet/images/layers.png',
+  './lib/leaflet/images/layers-2x.png'
 ];
 
 // Leaflet desde CDN (se intenta cachear sin romper la instalación)
