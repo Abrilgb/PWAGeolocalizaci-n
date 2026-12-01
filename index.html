@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d9488">
+  <meta name="description" content="Mini PWA con geolocalización, mapa interactivo, cámara y vibración.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
+  <!-- Leaflet.js: hoja de estilos (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="styles.css">
+  <title>GeoPWA UTXJ</title>
+</head>
+<body>
+
+  <!-- Mapa a pantalla completa (contenedor de Leaflet) -->
+  <div id="mapa" role="application" aria-label="Mapa interactivo"></div>
+
+  <!-- Aviso: solo aparece si la página NO está en un contexto seguro -->
+  <div id="aviso-seguridad" class="aviso" role="alert" hidden>
+    ⚠️ Contexto no seguro: la ubicación y la cámara solo funcionan en <strong>HTTPS</strong> o <strong>localhost</strong>.
+  </div>
+
+  <!-- Barra superior flotante -->
+  <header class="barra-superior">
+    <div class="marca">
+      <img src="icon-192.png" alt="" width="36" height="36">
+      <div>
+        <h1>Geo<span>PWA</span></h1>
+        <p>UTXJ · IDGS 10° · Semana 13</p>
+      </div>
+    </div>
+    <span id="red" class="chip-red on">En línea</span>
+  </header>
+
+  <!-- Panel flotante con pestañas -->
+  <aside id="panel" class="panel-flotante" aria-label="Panel de control">
+
+    <button id="btn-plegar" class="plegar" type="button" aria-expanded="true" aria-label="Mostrar u ocultar panel">
+      <span></span>
+    </button>
+
+    <nav class="tabs" role="tablist" aria-label="Secciones">
+      <button class="tab activa" type="button" role="tab" aria-selected="true"  data-tab="ubicacion">📍 Ubicación</button>
+      <button class="tab"        type="button" role="tab" aria-selected="false" data-tab="camara">📷 Cámara</button>
+      <button class="tab"        type="button" role="tab" aria-selected="false" data-tab="vibracion">📳 Vibración</button>
+    </nav>
+
+    <!-- ===== Pestaña: Geolocalización ===== -->
+    <section id="vista-ubicacion" class="vista" role="tabpanel">
+      <div class="botones">
+        <button id="btn-ubicar" type="button">📍 Obtener Ubicación</button>
+        <button id="btn-seguir" class="sec" type="button" aria-pressed="false">🧭 Iniciar seguimiento</button>
+      </div>
+
+      <p id="estado" class="estado info" role="status" aria-live="polite">Esperando coordenadas...</p>
+
+      <dl class="datos">
+        <div class="dato ancho"><dt>Coordenadas</dt><dd id="coordenadas">—</dd></div>
+        <div class="dato"><dt>Precisión</dt><dd id="precision">—</dd></div>
+        <div class="dato"><dt>Actualizado</dt><dd id="hora">—</dd></div>
+        <div class="dato ancho"><dt>Distancia al destino</dt><dd id="distancia">Sin destino</dd></div>
+      </dl>
+      <p class="ayuda">💡 Toca el mapa para fijar un destino e inicia el seguimiento. Al llegar, el dispositivo vibra.</p>
+    </section>
+
+    <!-- ===== Pestaña: Cámara Web ===== -->
+    <section id="vista-camara" class="vista" role="tabpanel" hidden>
+      <div id="visor" class="visor">
+        <video id="video" autoplay playsinline muted></video>
+        <p class="visor-vacio">Cámara apagada</p>
+      </div>
+
+      <div class="botones dos">
+        <button id="btn-cam-abrir" type="button">Activar cámara</button>
+        <button id="btn-cam-apagar" class="sec" type="button" disabled>Apagar</button>
+        <button id="btn-cam-foto" type="button" disabled>📸 Tomar foto</button>
+        <button id="btn-cam-cambiar" class="sec" type="button" disabled>🔄 Cambiar</button>
+      </div>
+
+      <p id="cam-estado" class="estado info" role="status" aria-live="polite">Cámara inactiva.</p>
+
+      <figure id="foto-figura" class="foto" hidden>
+        <img id="foto" alt="Foto capturada con la cámara">
+        <figcaption><a id="foto-descarga" download="foto-geopwa.png">⬇ Descargar foto</a></figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Pestaña: Vibración Háptica ===== -->
+    <section id="vista-vibracion" class="vista" role="tabpanel" hidden>
+      <div class="botones">
+        <button class="btn-vib" type="button" data-patron="[200]">Pulso corto</button>
+        <button class="btn-vib" type="button" data-patron="[150,80,150]">Doble pulso</button>
+        <button class="btn-vib" type="button" data-patron="[200,100,200,100,600]">Patrón de llegada</button>
+        <button id="btn-vib-stop" class="sec" type="button">Detener vibración</button>
+      </div>
+      <p id="vib-estado" class="estado info" role="status" aria-live="polite">Elige un patrón para probar.</p>
+      <p class="ayuda">En computadora solo verás una animación; en un celular Android con Chrome sí vibra.</p>
+    </section>
+  </aside>
+
+  <!-- Leaflet.js: script (CDN). Debe cargarse antes de app.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="app.js"></script>
+</body>
+</html>

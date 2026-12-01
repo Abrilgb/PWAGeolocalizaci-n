@@ -1,0 +1,14 @@
+{
+  "name": "GeoPWA UTXJ",
+  "short_name": "GeoPWA",
+  "description": "Mini PWA de geolocalización con mapa interactivo",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0d9488",
+  "lang": "es",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" }
+  ]
+}
